@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Syne:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --flame: #FF4500;
+  --flame-light: #FF6B35;
+  --gold: #FFD700;
+  --void-950: #050507;
+  --void-900: #08090F;
+  --void-800: #0D0F1A;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--void-950);
+  color: #e2e8f0;
+  font-family: 'Syne', sans-serif;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--void-900); }
+::-webkit-scrollbar-thumb { background: var(--flame); border-radius: 2px; }
+
+/* Noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* Hex grid background */
+.hex-bg {
+  background-color: var(--void-950);
+  background-image: 
+    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(255,69,0,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 80% 100%, rgba(255,215,0,0.05) 0%, transparent 50%),
+    linear-gradient(rgba(255,69,0,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,69,0,0.025) 1px, transparent 1px);
+  background-size: auto, auto, 40px 40px, 40px 40px;
+}
+
+/* Diamond shimmer */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.diamond-shimmer {
+  background: linear-gradient(90deg, 
+    rgba(255,215,0,0) 0%,
+    rgba(255,215,0,0.3) 50%,
+    rgba(255,215,0,0) 100%
+  );
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Flame border */
+.flame-border {
+  position: relative;
+}
+.flame-border::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(135deg, #FF4500, #FFD700, #FF4500);
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.flame-border:hover::after {
+  opacity: 1;
+}
+
+/* Neon input */
+.neon-input {
+  background: rgba(255,69,0,0.05);
+  border: 1px solid rgba(255,69,0,0.2);
+  color: white;
+  transition: all 0.3s;
+}
+.neon-input:focus {
+  outline: none;
+  border-color: rgba(255,69,0,0.7);
+  background: rgba(255,69,0,0.08);
+  box-shadow: 0 0 0 2px rgba(255,69,0,0.15), 0 0 20px rgba(255,69,0,0.1);
+}
+.neon-input::placeholder { color: rgba(255,255,255,0.25); }
+
+/* Fire button */
+.btn-fire {
+  background: linear-gradient(135deg, #FF4500, #FF6B35);
+  color: white;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+.btn-fire:hover {
+  box-shadow: 0 0 20px rgba(255,69,0,0.6), 0 0 40px rgba(255,69,0,0.3);
+  transform: translateY(-2px);
+}
+.btn-fire:active { transform: translateY(0); }
+.btn-fire::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -75%;
+  width: 50%; height: 200%;
+  background: rgba(255,255,255,0.12);
+  transform: skewX(-20deg);
+  transition: left 0.5s;
+}
+.btn-fire:hover::before { left: 125%; }
+
+/* Gold button */
+.btn-gold {
+  background: linear-gradient(135deg, #CCA800, #FFD700);
+  color: #050507;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.btn-gold:hover {
+  box-shadow: 0 0 20px rgba(255,215,0,0.5), 0 0 40px rgba(255,215,0,0.2);
+  transform: translateY(-2px);
+}
+
+/* Package card */
+.pkg-card {
+  background: rgba(13,15,26,0.9);
+  border: 1px solid rgba(255,69,0,0.15);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.pkg-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,69,0,0.6), transparent);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+.pkg-card:hover::before, .pkg-card.selected::before { transform: scaleX(1); }
+.pkg-card:hover {
+  border-color: rgba(255,69,0,0.5);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(255,69,0,0.2);
+}
+.pkg-card.selected {
+  border-color: #FF4500;
+  background: rgba(255,69,0,0.1);
+  box-shadow: 0 0 20px rgba(255,69,0,0.3), inset 0 0 20px rgba(255,69,0,0.05);
+  transform: translateY(-4px);
+}
+
+/* Status badge */
+.badge-pending {
+  background: rgba(255,165,0,0.15);
+  color: #FFA500;
+  border: 1px solid rgba(255,165,0,0.3);
+}
+.badge-completed {
+  background: rgba(0,255,100,0.1);
+  color: #00FF64;
+  border: 1px solid rgba(0,255,100,0.25);
+}
+
+/* File upload zone */
+.upload-zone {
+  border: 2px dashed rgba(255,69,0,0.3);
+  background: rgba(255,69,0,0.03);
+  transition: all 0.3s;
+}
+.upload-zone:hover {
+  border-color: rgba(255,69,0,0.6);
+  background: rgba(255,69,0,0.07);
+}
+.upload-zone.has-file {
+  border-color: rgba(255,215,0,0.5);
+  background: rgba(255,215,0,0.05);
+}
